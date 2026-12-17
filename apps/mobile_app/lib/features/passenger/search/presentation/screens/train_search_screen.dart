@@ -57,34 +57,6 @@ class _TrainSearchScreenState extends State<TrainSearchScreen> {
     });
   }
 
-  List<Map<String, dynamic>> _filterTrainsByDate(
-    List<Map<String, dynamic>> trains,
-    DateTime date,
-  ) {
-    const weekdays = [
-      'Monday',
-      'Tuesday',
-      'Wednesday',
-      'Thursday',
-      'Friday',
-      'Saturday',
-      'Sunday',
-    ];
-
-    final selectedDay = weekdays[date.weekday - 1];
-
-    return trains.where((train) {
-      final operatingDays = train['operatingDays'];
-
-      // If operating days are missing, do not assume
-      // that the train operates every day.
-      if (operatingDays is! List) {
-        return false;
-      }
-
-      return operatingDays.contains(selectedDay);
-    }).toList();
-  }
 
   // Read Firestore prices safely
   int? _readPrice(dynamic value) {
