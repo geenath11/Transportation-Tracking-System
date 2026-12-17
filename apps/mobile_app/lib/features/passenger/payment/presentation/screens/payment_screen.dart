@@ -1,4 +1,3 @@
-
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
@@ -107,9 +106,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
             widget.passengerCount < 1 ||
             widget.ticketPrice <= 0)) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Invalid train booking information.'),
-        ),
+        const SnackBar(content: Text('Invalid train booking information.')),
       );
       return;
     }
@@ -117,9 +114,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
     // A bus booking must contain at least one selected seat.
     if (!_isTrain && widget.selectedSeats.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Please select at least one seat.'),
-        ),
+        const SnackBar(content: Text('Please select at least one seat.')),
       );
       return;
     }
@@ -129,8 +124,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
     });
 
     try {
-      final ticketId =
-          'CEYGO-${DateTime.now().microsecondsSinceEpoch}';
+      final ticketId = 'CEYGO-${DateTime.now().microsecondsSinceEpoch}';
 
       final passengerName = UserProfileService.instance.name;
       final passengerPhone = UserProfileService.instance.phone;
@@ -162,25 +156,20 @@ class _PaymentScreenState extends State<PaymentScreen> {
           passengerCount: widget.passengerCount,
           farePerPassenger: widget.ticketPrice.toDouble(),
           totalPrice: _grandTotal.toDouble(),
-          fareVerificationStatus:
-          widget.fareVerificationStatus,
+          fareVerificationStatus: widget.fareVerificationStatus,
           fareSourceNote: widget.fareSourceNote,
 
           paymentStatus: 'paid',
           ticketStatus: 'valid',
         );
 
-        await TicketService.instance.createTrainTicket(
-          trainTicket,
-        );
+        await TicketService.instance.createTrainTicket(trainTicket);
       } else {
         // -----------------------------------------
         // EXISTING BUS TICKET
         // -----------------------------------------
 
-        final seats = widget.selectedSeats
-            .toList()
-          ..sort();
+        final seats = widget.selectedSeats.toList()..sort();
 
         final ticket = TicketModel(
           ticketId: ticketId,
@@ -197,9 +186,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
           arrivalTime: widget.arrivalTime,
 
           bus: widget.bus,
-          selectedSeats: seats
-              .map((seat) => seat.toString())
-              .toList(),
+          selectedSeats: seats.map((seat) => seat.toString()).toList(),
 
           totalPrice: _grandTotal.toDouble(),
 
@@ -224,11 +211,9 @@ class _PaymentScreenState extends State<PaymentScreen> {
     } catch (e) {
       if (!mounted) return;
 
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('Payment failed: $e'),
-        ),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('Payment failed: $e')));
     } finally {
       if (mounted) {
         setState(() {
@@ -271,9 +256,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
               Center(
                 child: Text(
                   'Trip Summary',
-                  style: AppTextStyles.semiBold.copyWith(
-                    fontSize: 18,
-                  ),
+                  style: AppTextStyles.semiBold.copyWith(fontSize: 18),
                 ),
               ),
 
@@ -292,9 +275,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
                   children: [
                     Text(
                       widget.date,
-                      style: AppTextStyles.semiBold.copyWith(
-                        fontSize: 16,
-                      ),
+                      style: AppTextStyles.semiBold.copyWith(fontSize: 16),
                     ),
 
                     const SizedBox(height: 20),
@@ -303,8 +284,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
                       children: [
                         Expanded(
                           child: Column(
-                            crossAxisAlignment:
-                            CrossAxisAlignment.start,
+                            crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
                                 widget.departureTime,
@@ -326,10 +306,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
 
                         const Padding(
                           padding: EdgeInsets.symmetric(horizontal: 12),
-                          child: Icon(
-                            Icons.arrow_forward_rounded,
-                            size: 20,
-                          ),
+                          child: Icon(Icons.arrow_forward_rounded, size: 20),
                         ),
 
                         Expanded(
@@ -358,25 +335,16 @@ class _PaymentScreenState extends State<PaymentScreen> {
 
                     const SizedBox(height: 20),
 
-                    const Divider(
-                      height: 1,
-                      color: Colors.black12,
-                    ),
+                    const Divider(height: 1, color: Colors.black12),
 
                     const SizedBox(height: 16),
 
                     // Transport-specific details
                     if (_isTrain) ...[
-                      _infoRow(
-                        label: 'Transport',
-                        value: 'Train',
-                      ),
+                      _infoRow(label: 'Transport', value: 'Train'),
                       const SizedBox(height: 12),
 
-                      _infoRow(
-                        label: 'Train',
-                        value: widget.trainName ?? '',
-                      ),
+                      _infoRow(label: 'Train', value: widget.trainName ?? ''),
                       const SizedBox(height: 12),
 
                       _infoRow(
@@ -396,16 +364,10 @@ class _PaymentScreenState extends State<PaymentScreen> {
                         value: widget.passengerCount.toString(),
                       ),
                     ] else ...[
-                      _infoRow(
-                        label: 'Transport',
-                        value: 'Bus',
-                      ),
+                      _infoRow(label: 'Transport', value: 'Bus'),
                       const SizedBox(height: 12),
 
-                      _infoRow(
-                        label: 'Bus',
-                        value: widget.bus,
-                      ),
+                      _infoRow(label: 'Bus', value: widget.bus),
                       const SizedBox(height: 12),
 
                       _infoRow(
@@ -416,17 +378,11 @@ class _PaymentScreenState extends State<PaymentScreen> {
 
                     const SizedBox(height: 12),
 
-                    _infoRow(
-                      label: 'Passenger',
-                      value: passengerName,
-                    ),
+                    _infoRow(label: 'Passenger', value: passengerName),
 
                     const SizedBox(height: 12),
 
-                    _infoRow(
-                      label: 'Phone',
-                      value: passengerPhone,
-                    ),
+                    _infoRow(label: 'Phone', value: passengerPhone),
                   ],
                 ),
               ),
@@ -435,9 +391,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
 
               Text(
                 'Price Summary',
-                style: AppTextStyles.semiBold.copyWith(
-                  fontSize: 17,
-                ),
+                style: AppTextStyles.semiBold.copyWith(fontSize: 17),
               ),
 
               const SizedBox(height: 10),
@@ -459,24 +413,14 @@ class _PaymentScreenState extends State<PaymentScreen> {
 
                     const SizedBox(height: 12),
 
-                    _priceRow(
-                      'Booking fee',
-                      'Rs. $bookingFee',
-                    ),
+                    _priceRow('Booking fee', 'Rs. $bookingFee'),
 
                     const Padding(
                       padding: EdgeInsets.symmetric(vertical: 16),
-                      child: Divider(
-                        height: 1,
-                        color: Colors.black12,
-                      ),
+                      child: Divider(height: 1, color: Colors.black12),
                     ),
 
-                    _priceRow(
-                      'Total',
-                      'Rs. $_grandTotal',
-                      isTotal: true,
-                    ),
+                    _priceRow('Total', 'Rs. $_grandTotal', isTotal: true),
                   ],
                 ),
               ),
@@ -491,9 +435,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
                 width: double.infinity,
                 height: 52,
                 child: ElevatedButton(
-                  onPressed: _isProcessing
-                      ? null
-                      : _completePayment,
+                  onPressed: _isProcessing ? null : _completePayment,
                   style: ElevatedButton.styleFrom(
                     backgroundColor: const Color(0xFF3339EC),
                     foregroundColor: Colors.white,
@@ -504,20 +446,20 @@ class _PaymentScreenState extends State<PaymentScreen> {
                   ),
                   child: _isProcessing
                       ? const SizedBox(
-                    width: 22,
-                    height: 22,
-                    child: CircularProgressIndicator(
-                      strokeWidth: 2,
-                      color: Colors.white,
-                    ),
-                  )
+                          width: 22,
+                          height: 22,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            color: Colors.white,
+                          ),
+                        )
                       : Text(
-                    'Pay Rs. $_grandTotal',
-                    style: AppTextStyles.semiBold.copyWith(
-                      fontSize: 17,
-                      color: Colors.white,
-                    ),
-                  ),
+                          'Pay Rs. $_grandTotal',
+                          style: AppTextStyles.semiBold.copyWith(
+                            fontSize: 17,
+                            color: Colors.white,
+                          ),
+                        ),
                 ),
               ),
 
@@ -529,10 +471,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
     );
   }
 
-  Widget _infoRow({
-    required String label,
-    required String value,
-  }) {
+  Widget _infoRow({required String label, required String value}) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -547,20 +486,14 @@ class _PaymentScreenState extends State<PaymentScreen> {
           child: Text(
             value,
             textAlign: TextAlign.end,
-            style: AppTextStyles.semiBold.copyWith(
-              fontSize: 14,
-            ),
+            style: AppTextStyles.semiBold.copyWith(fontSize: 14),
           ),
         ),
       ],
     );
   }
 
-  Widget _priceRow(
-      String label,
-      String value, {
-        bool isTotal = false,
-      }) {
+  Widget _priceRow(String label, String value, {bool isTotal = false}) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [

@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 
@@ -33,10 +32,7 @@ class _TrainSearchScreenState extends State<TrainSearchScreen> {
   bool _isLoading = false;
   bool _hasSearched = false;
 
-  final List<String> stations = [
-    'Badulla',
-    'Colombo Fort',
-  ];
+  final List<String> stations = ['Badulla', 'Colombo Fort'];
 
   // Update departure station
   void _onFromStationSelected(String station) {
@@ -62,9 +58,9 @@ class _TrainSearchScreenState extends State<TrainSearchScreen> {
   }
 
   List<Map<String, dynamic>> _filterTrainsByDate(
-      List<Map<String, dynamic>> trains,
-      DateTime date,
-      ) {
+    List<Map<String, dynamic>> trains,
+    DateTime date,
+  ) {
     const weekdays = [
       'Monday',
       'Tuesday',
@@ -89,6 +85,7 @@ class _TrainSearchScreenState extends State<TrainSearchScreen> {
       return operatingDays.contains(selectedDay);
     }).toList();
   }
+
   // Read Firestore prices safely
   int? _readPrice(dynamic value) {
     if (value is num) {
@@ -100,9 +97,7 @@ class _TrainSearchScreenState extends State<TrainSearchScreen> {
 
   // Search trains from Firestore
   Future<void> _searchTrains() async {
-    if (fromStation == null ||
-        toStation == null ||
-        selectedDate == null) {
+    if (fromStation == null || toStation == null || selectedDate == null) {
       setState(() {
         _searchError = 'Please select stations and travel date.';
       });
@@ -189,10 +184,7 @@ class _TrainSearchScreenState extends State<TrainSearchScreen> {
       children: [
         Text(
           'Available Trains (${searchResults.length})',
-          style: AppTextStyles.bold.copyWith(
-            fontSize: 18,
-            color: Colors.black,
-          ),
+          style: AppTextStyles.bold.copyWith(fontSize: 18, color: Colors.black),
         ),
 
         const SizedBox(height: 16),
@@ -211,76 +203,82 @@ class _TrainSearchScreenState extends State<TrainSearchScreen> {
               trainName: train['trainName']?.toString() ?? 'Unknown Train',
 
               departureTime:
-              train['departureTime']?.toString() ?? 'Not available',
+                  train['departureTime']?.toString() ?? 'Not available',
 
-              arrivalTime:
-              train['arrivalTime']?.toString() ?? 'Not available',
+              arrivalTime: train['arrivalTime']?.toString() ?? 'Not available',
 
-              departureStation:
-              train['startStation']?.toString() ?? '',
+              departureStation: train['startStation']?.toString() ?? '',
 
-              arrivalStation:
-              train['endStation']?.toString() ?? '',
+              arrivalStation: train['endStation']?.toString() ?? '',
 
               firstClassPrice: _readPrice(prices['firstClass']),
               secondClassPrice: _readPrice(prices['secondClass']),
               thirdClassPrice: _readPrice(prices['thirdClass']),
 
-
-                onGetTickets: () {
-                  showModalBottomSheet(
-                    context: context,
-                    isScrollControlled: true,
-                    backgroundColor: Colors.transparent,
-                    useSafeArea: true,
-                    builder: (sheetContext) {
-                      return FractionallySizedBox(
-                        heightFactor: 0.62,
-                        child: TrainTicketConfirmationSheet(
-
-                          trainName: train['trainName']?.toString() ?? 'Unknown Train',
-                          trainNumber:
-                          train['trainNumber']?.toString() ?? 'Not available',
-                          departureStation:
-                          train['startStation']?.toString() ?? '',
-                          arrivalStation:
-                          train['endStation']?.toString() ?? '',
-                          departureTime:
-                          train['departureTime']?.toString() ?? '',
-                          arrivalTime:
-                          train['arrivalTime']?.toString() ?? '',
-                          date: selectedDate!.toIso8601String().split('T').first,
-                          firstClassPrice: _readPrice(prices['firstClass']),
-                          secondClassPrice: _readPrice(prices['secondClass']),
-                          thirdClassPrice: _readPrice(prices['thirdClass']),
-                          arrivalNextDay: train['arrivalDayOffset'] == 1,
-                            onContinue: () {
-                              Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (context) => TrainTicketQuantityScreen(
-                                    routeId: train['routeId']?.toString() ?? '',
-                                    trainName: train['trainName']?.toString() ?? 'Unknown Train',
-                                    trainNumber: train['trainNumber']?.toString() ?? '',
-                                    from: train['startStation']?.toString() ?? '',
-                                    to: train['endStation']?.toString() ?? '',
-                                    date: selectedDate!.toIso8601String().split('T').first,
-                                    departureTime: train['departureTime']?.toString() ?? '',
-                                    arrivalTime: train['arrivalTime']?.toString() ?? '',
-                                    firstClassPrice: _readPrice(prices['firstClass']),
-                                    secondClassPrice: _readPrice(prices['secondClass']),
-                                    thirdClassPrice: _readPrice(prices['thirdClass']),
-                                    arrivalNextDay: train['arrivalDayOffset'] == 1,
-                                  ),
+              onGetTickets: () {
+                showModalBottomSheet(
+                  context: context,
+                  isScrollControlled: true,
+                  backgroundColor: Colors.transparent,
+                  useSafeArea: true,
+                  builder: (sheetContext) {
+                    return FractionallySizedBox(
+                      heightFactor: 0.62,
+                      child: TrainTicketConfirmationSheet(
+                        trainName:
+                            train['trainName']?.toString() ?? 'Unknown Train',
+                        trainNumber:
+                            train['trainNumber']?.toString() ?? 'Not available',
+                        departureStation:
+                            train['startStation']?.toString() ?? '',
+                        arrivalStation: train['endStation']?.toString() ?? '',
+                        departureTime: train['departureTime']?.toString() ?? '',
+                        arrivalTime: train['arrivalTime']?.toString() ?? '',
+                        date: selectedDate!.toIso8601String().split('T').first,
+                        firstClassPrice: _readPrice(prices['firstClass']),
+                        secondClassPrice: _readPrice(prices['secondClass']),
+                        thirdClassPrice: _readPrice(prices['thirdClass']),
+                        arrivalNextDay: train['arrivalDayOffset'] == 1,
+                        onContinue: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => TrainTicketQuantityScreen(
+                                routeId: train['routeId']?.toString() ?? '',
+                                trainName:
+                                    train['trainName']?.toString() ??
+                                    'Unknown Train',
+                                trainNumber:
+                                    train['trainNumber']?.toString() ?? '',
+                                from: train['startStation']?.toString() ?? '',
+                                to: train['endStation']?.toString() ?? '',
+                                date: selectedDate!
+                                    .toIso8601String()
+                                    .split('T')
+                                    .first,
+                                departureTime:
+                                    train['departureTime']?.toString() ?? '',
+                                arrivalTime:
+                                    train['arrivalTime']?.toString() ?? '',
+                                firstClassPrice: _readPrice(
+                                  prices['firstClass'],
                                 ),
-                              );
-                            },
-                        ),
-                      );
-                    },
-                  );
-                },
-
+                                secondClassPrice: _readPrice(
+                                  prices['secondClass'],
+                                ),
+                                thirdClassPrice: _readPrice(
+                                  prices['thirdClass'],
+                                ),
+                                arrivalNextDay: train['arrivalDayOffset'] == 1,
+                              ),
+                            ),
+                          );
+                        },
+                      ),
+                    );
+                  },
+                );
+              },
             ),
           );
         }),
@@ -333,19 +331,17 @@ class _TrainSearchScreenState extends State<TrainSearchScreen> {
               onPressed: _isLoading ? null : _searchTrains,
               child: _isLoading
                   ? const SizedBox(
-                width: 20,
-                height: 20,
-                child: CircularProgressIndicator(
-                  strokeWidth: 2,
-                  color: Colors.white,
-                ),
-              )
+                      width: 20,
+                      height: 20,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2,
+                        color: Colors.white,
+                      ),
+                    )
                   : Text(
-                'Search Tickets',
-                style: AppTextStyles.semiBold.copyWith(
-                  fontSize: 18,
-                ),
-              ),
+                      'Search Tickets',
+                      style: AppTextStyles.semiBold.copyWith(fontSize: 18),
+                    ),
             ),
           ),
 
@@ -357,9 +353,7 @@ class _TrainSearchScreenState extends State<TrainSearchScreen> {
               _searchError ?? _searchMessage!,
               textAlign: TextAlign.center,
               style: TextStyle(
-                color: _searchError != null
-                    ? Colors.red
-                    : Colors.orange,
+                color: _searchError != null ? Colors.red : Colors.orange,
                 fontSize: 13,
                 fontWeight: FontWeight.w500,
               ),

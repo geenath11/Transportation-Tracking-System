@@ -54,8 +54,7 @@ class _TrainTicketCardState extends State<TrainTicketCard> {
 
   Future<void> _loadFavoriteStatus() async {
     try {
-      final isFavorite =
-      await FavoriteRouteService.isFavorite(widget.routeId);
+      final isFavorite = await FavoriteRouteService.isFavorite(widget.routeId);
 
       if (!mounted) return;
 
@@ -100,9 +99,7 @@ class _TrainTicketCardState extends State<TrainTicketCard> {
       });
 
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Could not update favorite train route.'),
-        ),
+        const SnackBar(content: Text('Could not update favorite train route.')),
       );
     }
   }
@@ -136,17 +133,11 @@ class _TrainTicketCardState extends State<TrainTicketCard> {
     final size = MediaQuery.sizeOf(context);
 
     return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: 20,
-        vertical: 18,
-      ),
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(28),
-        border: Border.all(
-          color: Colors.black,
-          width: 1,
-        ),
+        border: Border.all(color: Colors.black, width: 1),
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -184,10 +175,7 @@ class _TrainTicketCardState extends State<TrainTicketCard> {
               ),
 
               Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 4,
-                  vertical: 5,
-                ),
+                padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 5),
                 child: IconButton(
                   onPressed: _toggleFavorite,
                   tooltip: _isFavorite
@@ -195,33 +183,23 @@ class _TrainTicketCardState extends State<TrainTicketCard> {
                       : 'Add to favorites',
                   icon: _isLoadingFavorite
                       ? const SizedBox(
-                    width: 22,
-                    height: 22,
-                    child: CircularProgressIndicator(
-                      strokeWidth: 2,
-                    ),
-                  )
+                          width: 22,
+                          height: 22,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        )
                       : Icon(
-                    _isFavorite
-                        ? Icons.favorite
-                        : Icons.favorite_border,
-                    color: _isFavorite
-                        ? AppColors.secondary
-                        : Colors.black,
-                    size: 25,
-                  ),
+                          _isFavorite ? Icons.favorite : Icons.favorite_border,
+                          color: _isFavorite
+                              ? AppColors.secondary
+                              : Colors.black,
+                          size: 25,
+                        ),
                 ),
               ),
 
               const Padding(
-                padding: EdgeInsets.symmetric(
-                  horizontal: 4,
-                  vertical: 15,
-                ),
-                child: Icon(
-                  Icons.train_rounded,
-                  size: 28,
-                ),
+                padding: EdgeInsets.symmetric(horizontal: 4, vertical: 15),
+                child: Icon(Icons.train_rounded, size: 28),
               ),
 
               Expanded(
@@ -272,10 +250,7 @@ class _TrainTicketCardState extends State<TrainTicketCard> {
           const SizedBox(height: 12),
 
           Container(
-            padding: const EdgeInsets.symmetric(
-              vertical: 12,
-              horizontal: 8,
-            ),
+            padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 8),
             decoration: BoxDecoration(
               color: TrainTicketCard.brandBlue.withValues(alpha: 0.06),
               borderRadius: BorderRadius.circular(14),

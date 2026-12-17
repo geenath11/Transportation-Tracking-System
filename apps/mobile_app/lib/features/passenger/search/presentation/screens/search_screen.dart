@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
@@ -23,7 +22,6 @@ class SearchScreen extends StatefulWidget {
 class _SearchScreenState extends State<SearchScreen> {
   final TicketSearchController ticketSearchController =
       TicketSearchController.instance;
-
 
   int _selectedTransportIndex = 0;
 
@@ -57,7 +55,6 @@ class _SearchScreenState extends State<SearchScreen> {
     super.dispose();
   }
 
-
   void _swapLocations() {
     setState(() {
       final temp = fromLocation;
@@ -68,16 +65,11 @@ class _SearchScreenState extends State<SearchScreen> {
     ticketSearchController.swapLocations();
   }
 
-
   Future<void> _searchTickets() async {
     await ticketSearchController.searchTickets();
   }
 
-
-  void _showTicketConfirmation(
-      TicketModel ticket,
-      DateTime? selectedDate,
-      ) {
+  void _showTicketConfirmation(TicketModel ticket, DateTime? selectedDate) {
     final String formattedDate = selectedDate != null
         ? DateFormat('EEEE, d MMMM').format(selectedDate)
         : 'Date not selected';
@@ -106,20 +98,17 @@ class _SearchScreenState extends State<SearchScreen> {
     );
   }
 
-
-
-
   Widget _buildTransportSelector() {
     final items = [
       (
-      icon: Icons.directions_bus_outlined,
-      activeIcon: Icons.directions_bus_rounded,
-      label: 'Bus',
+        icon: Icons.directions_bus_outlined,
+        activeIcon: Icons.directions_bus_rounded,
+        label: 'Bus',
       ),
       (
-      icon: Icons.train_outlined,
-      activeIcon: Icons.train_rounded,
-      label: 'Train',
+        icon: Icons.train_outlined,
+        activeIcon: Icons.train_rounded,
+        label: 'Train',
       ),
     ];
 
@@ -127,10 +116,7 @@ class _SearchScreenState extends State<SearchScreen> {
       padding: const EdgeInsets.fromLTRB(24, 12, 24, 16),
       child: Container(
         height: 76,
-        padding: const EdgeInsets.symmetric(
-          horizontal: 8,
-          vertical: 6,
-        ),
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
         decoration: BoxDecoration(
           color: Colors.white.withValues(alpha: 0.96),
           borderRadius: BorderRadius.circular(34),
@@ -150,8 +136,7 @@ class _SearchScreenState extends State<SearchScreen> {
         child: Row(
           children: List.generate(items.length, (index) {
             final item = items[index];
-            final bool isSelected =
-                _selectedTransportIndex == index;
+            final bool isSelected = _selectedTransportIndex == index;
 
             return Expanded(
               child: Material(
@@ -166,9 +151,7 @@ class _SearchScreenState extends State<SearchScreen> {
                   child: AnimatedContainer(
                     duration: const Duration(milliseconds: 250),
                     curve: Curves.easeOutCubic,
-                    margin: const EdgeInsets.symmetric(
-                      horizontal: 3,
-                    ),
+                    margin: const EdgeInsets.symmetric(horizontal: 3),
                     decoration: BoxDecoration(
                       color: isSelected
                           ? AppColors.primary.withValues(alpha: 0.10)
@@ -183,9 +166,7 @@ class _SearchScreenState extends State<SearchScreen> {
                           duration: const Duration(milliseconds: 200),
                           curve: Curves.easeOut,
                           child: Icon(
-                            isSelected
-                                ? item.activeIcon
-                                : item.icon,
+                            isSelected ? item.activeIcon : item.icon,
                             size: 25,
                             color: isSelected
                                 ? AppColors.primary
@@ -220,7 +201,6 @@ class _SearchScreenState extends State<SearchScreen> {
       ),
     );
   }
-
 
   Widget _buildBusSearchContent() {
     return SingleChildScrollView(
@@ -284,19 +264,17 @@ class _SearchScreenState extends State<SearchScreen> {
                   : _searchTickets,
               child: ticketSearchController.isLoading
                   ? const SizedBox(
-                width: 20,
-                height: 20,
-                child: CircularProgressIndicator(
-                  strokeWidth: 2,
-                  color: AppColors.primary,
-                ),
-              )
+                      width: 20,
+                      height: 20,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2,
+                        color: AppColors.primary,
+                      ),
+                    )
                   : Text(
-                'Search Tickets',
-                style: AppTextStyles.semiBold.copyWith(
-                  fontSize: 18,
-                ),
-              ),
+                      'Search Tickets',
+                      style: AppTextStyles.semiBold.copyWith(fontSize: 18),
+                    ),
             ),
           ),
 
@@ -344,17 +322,12 @@ class _SearchScreenState extends State<SearchScreen> {
       body: SafeArea(
         child: Column(
           children: [
-
             _buildTransportSelector(),
-
 
             Expanded(
               child: IndexedStack(
                 index: _selectedTransportIndex,
-                children: [
-                  _buildBusSearchContent(),
-                  const TrainSearchScreen(),
-                ],
+                children: [_buildBusSearchContent(), const TrainSearchScreen()],
               ),
             ),
           ],

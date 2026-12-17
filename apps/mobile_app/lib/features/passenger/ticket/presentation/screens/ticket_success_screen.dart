@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 
 import '../../../../../core/theme/app_text_styles.dart';
@@ -125,9 +124,7 @@ class TicketSuccessScreen extends StatelessWidget {
 
                     Navigator.pushReplacement(
                       context,
-                      MaterialPageRoute(
-                        builder: (context) => ticketScreen,
-                      ),
+                      MaterialPageRoute(builder: (context) => ticketScreen),
                     );
                   },
                   style: ElevatedButton.styleFrom(
@@ -155,10 +152,7 @@ class TicketSuccessScreen extends StatelessWidget {
                 height: 52,
                 child: TextButton(
                   onPressed: () {
-                    Navigator.popUntil(
-                      context,
-                          (route) => route.isFirst,
-                    );
+                    Navigator.popUntil(context, (route) => route.isFirst);
                   },
                   child: Text(
                     'Back to Home',

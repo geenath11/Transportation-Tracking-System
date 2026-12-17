@@ -1,9 +1,7 @@
-
 import 'package:cloud_firestore/cloud_firestore.dart';
 
 class TrainService {
-  final FirebaseFirestore _firestore =
-      FirebaseFirestore.instance;
+  final FirebaseFirestore _firestore = FirebaseFirestore.instance;
 
   Future<List<Map<String, dynamic>>> searchTrains({
     required String fromStation,
@@ -19,10 +17,7 @@ class TrainService {
     return snapshot.docs.map((doc) {
       final data = doc.data();
 
-      return {
-        ...data,
-        'routeId': doc.id,
-      };
+      return {...data, 'routeId': doc.id};
     }).toList();
   }
 }

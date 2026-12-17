@@ -1,4 +1,3 @@
-
 class TrainTicketModel {
   // Ticket identification
   final String ticketId;
@@ -117,9 +116,7 @@ class TrainTicketModel {
     return int.tryParse(value?.toString() ?? '') ?? 0;
   }
 
-  factory TrainTicketModel.fromMap(
-      Map<String, dynamic> map,
-      ) {
+  factory TrainTicketModel.fromMap(Map<String, dynamic> map) {
     return TrainTicketModel(
       ticketId: map['ticketId']?.toString() ?? '',
       userId: map['userId']?.toString() ?? '',
@@ -127,11 +124,9 @@ class TrainTicketModel {
       passengerName: map['passengerName']?.toString() ?? '',
       passengerPhone: map['passengerPhone']?.toString() ?? '',
 
-      transportType:
-      map['transportType']?.toString() ?? 'train',
+      transportType: map['transportType']?.toString() ?? 'train',
 
-      ticketType:
-      map['ticketType']?.toString() ?? 'ordinary_unreserved',
+      ticketType: map['ticketType']?.toString() ?? 'ordinary_unreserved',
 
       routeId: map['routeId']?.toString() ?? '',
       trainName: map['trainName']?.toString() ?? '',
@@ -150,10 +145,9 @@ class TrainTicketModel {
       totalPrice: _toDouble(map['totalPrice']),
 
       fareVerificationStatus:
-      map['fareVerificationStatus']?.toString() ?? 'provisional',
+          map['fareVerificationStatus']?.toString() ?? 'provisional',
 
-      fareSourceNote:
-      map['fareSourceNote']?.toString() ?? '',
+      fareSourceNote: map['fareSourceNote']?.toString() ?? '',
 
       paymentStatus: map['paymentStatus']?.toString() ?? '',
       ticketStatus: map['ticketStatus']?.toString() ?? '',
