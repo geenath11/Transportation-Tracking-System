@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:transportation_tracking_system/core/theme/app_text_styles.dart';
 import 'package:transportation_tracking_system/core/widgets/custom_button.dart';
 
-
 class TrainTicketConfirmationSheet extends StatelessWidget {
   const TrainTicketConfirmationSheet({
     super.key,
