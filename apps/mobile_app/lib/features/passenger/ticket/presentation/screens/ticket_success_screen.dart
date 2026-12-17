@@ -14,7 +14,6 @@ class TicketSuccessScreen extends StatelessWidget {
   final String ticketId;
   final String transportType;
 
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -119,11 +118,13 @@ class TicketSuccessScreen extends StatelessWidget {
                 height: 52,
                 child: ElevatedButton(
                   onPressed: () {
+                    final ticketScreen = transportType.toLowerCase() == 'train'
+                        ? TrainTicketScreen(ticketId: ticketId)
+                        : TicketScreen(ticketId: ticketId);
+
                     Navigator.pushReplacement(
                       context,
-                      MaterialPageRoute(
-                        builder: (context) => TicketScreen(ticketId: ticketId),
-                      ),
+                      MaterialPageRoute(builder: (context) => ticketScreen),
                     );
                   },
                   style: ElevatedButton.styleFrom(

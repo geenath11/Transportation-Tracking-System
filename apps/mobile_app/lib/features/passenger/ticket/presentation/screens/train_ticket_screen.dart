@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
@@ -8,10 +7,7 @@ import '../../data/model/train_ticket_model.dart';
 import '../../data/services/ticket_service.dart';
 
 class TrainTicketScreen extends StatelessWidget {
-  const TrainTicketScreen({
-    super.key,
-    required this.ticketId,
-  });
+  const TrainTicketScreen({super.key, required this.ticketId});
 
   final String ticketId;
 
@@ -33,9 +29,7 @@ class TrainTicketScreen extends StatelessWidget {
           future: TicketService.instance.getTrainTicket(ticketId),
           builder: (context, snapshot) {
             if (snapshot.connectionState == ConnectionState.waiting) {
-              return const Center(
-                child: CircularProgressIndicator(),
-              );
+              return const Center(child: CircularProgressIndicator());
             }
 
             if (snapshot.hasError) {
@@ -126,11 +120,7 @@ class TrainTicketScreen extends StatelessWidget {
           Row(
             children: [
               Expanded(
-                child: _routeInfo(
-                  'FROM',
-                  ticket.from,
-                  ticket.departureTime,
-                ),
+                child: _routeInfo('FROM', ticket.from, ticket.departureTime),
               ),
               const Icon(Icons.arrow_forward_rounded, size: 22),
               Expanded(
@@ -166,10 +156,7 @@ class TrainTicketScreen extends StatelessWidget {
             isBold: true,
           ),
 
-          _detailRow(
-            'Payment',
-            ticket.paymentStatus.toUpperCase(),
-          ),
+          _detailRow('Payment', ticket.paymentStatus.toUpperCase()),
 
           const SizedBox(height: 10),
 
@@ -224,10 +211,7 @@ class TrainTicketScreen extends StatelessWidget {
     final isValid = status == 'valid';
 
     return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: 10,
-        vertical: 5,
-      ),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
       decoration: BoxDecoration(
         color: isValid
             ? Colors.green.withValues(alpha: 0.1)
@@ -245,11 +229,11 @@ class TrainTicketScreen extends StatelessWidget {
   }
 
   Widget _routeInfo(
-      String label,
-      String value,
-      String time, {
-        bool alignEnd = false,
-      }) {
+    String label,
+    String value,
+    String time, {
+    bool alignEnd = false,
+  }) {
     return Column(
       crossAxisAlignment: alignEnd
           ? CrossAxisAlignment.end
@@ -280,11 +264,7 @@ class TrainTicketScreen extends StatelessWidget {
     );
   }
 
-  Widget _detailRow(
-      String label,
-      String value, {
-        bool isBold = false,
-      }) {
+  Widget _detailRow(String label, String value, {bool isBold = false}) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 7),
       child: Row(

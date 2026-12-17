@@ -1,4 +1,3 @@
-
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:transportation_tracking_system/core/services/user_profile_service.dart';
@@ -15,9 +14,7 @@ class ProfileScreen extends StatelessWidget {
   void _showComingSoon(BuildContext context, String feature) {
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(content: Text('$feature is coming soon')),
-      );
+      ..showSnackBar(SnackBar(content: Text('$feature is coming soon')));
   }
 
   Future<void> _signOut(BuildContext context) async {
@@ -27,10 +24,8 @@ class ProfileScreen extends StatelessWidget {
     if (!context.mounted) return;
 
     Navigator.of(context).pushAndRemoveUntil(
-      MaterialPageRoute(
-        builder: (_) => const OnboardingScreen(),
-      ),
-          (route) => false,
+      MaterialPageRoute(builder: (_) => const OnboardingScreen()),
+      (route) => false,
     );
   }
 
@@ -68,8 +63,7 @@ class ProfileScreen extends StatelessWidget {
                         ButtonProfile(
                           text: "Account",
                           icon: Icons.account_circle_outlined,
-                          onPressed: () =>
-                              _showComingSoon(context, 'Account'),
+                          onPressed: () => _showComingSoon(context, 'Account'),
                         ),
 
                         SizedBox(height: 10 * spacingScale),
@@ -117,8 +111,7 @@ class ProfileScreen extends StatelessWidget {
                             Navigator.push(
                               context,
                               MaterialPageRoute(
-                                builder: (_) =>
-                                const PrivacyPolicyScreen(),
+                                builder: (_) => const PrivacyPolicyScreen(),
                               ),
                             );
                           },
@@ -141,9 +134,7 @@ class ProfileScreen extends StatelessWidget {
 
                         SizedBox(height: 28 * spacingScale),
 
-                        ButtonSignout(
-                          onPressed: () => _signOut(context),
-                        ),
+                        ButtonSignout(onPressed: () => _signOut(context)),
                       ],
                     ),
                   ),

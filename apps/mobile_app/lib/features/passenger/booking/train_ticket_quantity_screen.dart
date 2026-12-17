@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 
 import 'package:transportation_tracking_system/core/theme/app_text_styles.dart';
@@ -44,8 +43,7 @@ class TrainTicketQuantityScreen extends StatefulWidget {
       _TrainTicketQuantityScreenState();
 }
 
-class _TrainTicketQuantityScreenState
-    extends State<TrainTicketQuantityScreen> {
+class _TrainTicketQuantityScreenState extends State<TrainTicketQuantityScreen> {
   static const int firstClassLimit = 4;
   static const int secondClassLimit = 4;
   static const int thirdClassLimit = 5;
@@ -254,8 +252,8 @@ class _TrainTicketQuantityScreenState
                     ),
 
                     IconButton(
-                      onPressed: !hasAvailableClass ||
-                          _quantity >= _quantityLimit
+                      onPressed:
+                          !hasAvailableClass || _quantity >= _quantityLimit
                           ? null
                           : _increaseQuantity,
                       icon: const Icon(Icons.add_circle_outline),
@@ -269,10 +267,7 @@ class _TrainTicketQuantityScreenState
               if (hasAvailableClass)
                 Text(
                   'Maximum $_quantityLimit tickets for $_selectedClass.',
-                  style: const TextStyle(
-                    color: Colors.black54,
-                    fontSize: 12,
-                  ),
+                  style: const TextStyle(color: Colors.black54, fontSize: 12),
                 ),
 
               const SizedBox(height: 24),
@@ -297,10 +292,7 @@ class _TrainTicketQuantityScreenState
 
                     const SizedBox(height: 12),
 
-                    _fareRow(
-                      'Travel Class',
-                      _selectedClass ?? 'Not selected',
-                    ),
+                    _fareRow('Travel Class', _selectedClass ?? 'Not selected'),
 
                     const SizedBox(height: 8),
 
@@ -311,18 +303,11 @@ class _TrainTicketQuantityScreenState
 
                     const SizedBox(height: 8),
 
-                    _fareRow(
-                      'Quantity',
-                      '$_quantity',
-                    ),
+                    _fareRow('Quantity', '$_quantity'),
 
                     const Divider(height: 24),
 
-                    _fareRow(
-                      'Total Fare',
-                      'Rs. $_totalPrice',
-                      isTotal: true,
-                    ),
+                    _fareRow('Total Fare', 'Rs. $_totalPrice', isTotal: true),
                   ],
                 ),
               ),
@@ -344,10 +329,7 @@ class _TrainTicketQuantityScreenState
                   ),
                   child: const Text(
                     'Continue to Payment',
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w600,
-                    ),
+                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
                   ),
                 ),
               ),
@@ -372,14 +354,10 @@ class _TrainTicketQuantityScreenState
       child: Container(
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          color: selected
-              ? const Color(0xFFEFF1FF)
-              : Colors.white,
+          color: selected ? const Color(0xFFEFF1FF) : Colors.white,
           borderRadius: BorderRadius.circular(14),
           border: Border.all(
-            color: selected
-                ? const Color(0xFF1E4FFF)
-                : Colors.black12,
+            color: selected ? const Color(0xFF1E4FFF) : Colors.black12,
             width: selected ? 2 : 1,
           ),
         ),
@@ -389,9 +367,7 @@ class _TrainTicketQuantityScreenState
               selected
                   ? Icons.radio_button_checked
                   : Icons.radio_button_unchecked,
-              color: available
-                  ? const Color(0xFF1E4FFF)
-                  : Colors.grey,
+              color: available ? const Color(0xFF1E4FFF) : Colors.grey,
             ),
 
             const SizedBox(width: 12),
@@ -409,10 +385,7 @@ class _TrainTicketQuantityScreenState
                     available
                         ? 'Maximum $limit tickets'
                         : 'Currently unavailable',
-                    style: const TextStyle(
-                      fontSize: 12,
-                      color: Colors.black54,
-                    ),
+                    style: const TextStyle(fontSize: 12, color: Colors.black54),
                   ),
                 ],
               ),
@@ -431,11 +404,7 @@ class _TrainTicketQuantityScreenState
     );
   }
 
-  Widget _fareRow(
-      String label,
-      String value, {
-        bool isTotal = false,
-      }) {
+  Widget _fareRow(String label, String value, {bool isTotal = false}) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [

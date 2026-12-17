@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:transportation_tracking_system/core/theme/app_text_styles.dart';
 import 'package:transportation_tracking_system/core/widgets/custom_button.dart';
@@ -39,7 +38,6 @@ class TrainTicketConfirmationSheet extends StatelessWidget {
   final bool arrivalNextDay;
   final VoidCallback onContinue;
 
-
   static const Color _primary = Color(0xFF1E4FFF);
   static const Color _lightBackground = Color(0xFFEFF1FF);
   static const Color _darkBackground = Color(0xFF2A3547);
@@ -53,9 +51,7 @@ class TrainTicketConfirmationSheet extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(26, 12, 26, 12),
       decoration: const BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(26),
-        ),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(26)),
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -68,13 +64,10 @@ class TrainTicketConfirmationSheet extends StatelessWidget {
           // Title
           Text(
             'Confirm Train Ticket',
-            style: AppTextStyles.bold.copyWith(
-              fontSize: 19,
-            ),
+            style: AppTextStyles.bold.copyWith(fontSize: 19),
           ),
 
           const SizedBox(height: 14),
-
 
           _buildTrainInformation(),
 
@@ -84,7 +77,6 @@ class TrainTicketConfirmationSheet extends StatelessWidget {
 
           const SizedBox(height: _sectionSpacing),
 
-
           _buildPriceSection(),
 
           const SizedBox(height: _sectionSpacing),
@@ -93,30 +85,25 @@ class TrainTicketConfirmationSheet extends StatelessWidget {
 
           const SizedBox(height: 16),
 
-
-      SizedBox(
-        width: double.infinity,
-        height: 48,
-        child: AppButton(
-          onPressed: () {
-            Navigator.pop(context);
-            onContinue();
-          },
-          borderRadius: 30,
-          child: Text(
-            'Continue',
-            style: AppTextStyles.semiBold.copyWith(
-              fontSize: 18,
+          SizedBox(
+            width: double.infinity,
+            height: 48,
+            child: AppButton(
+              onPressed: () {
+                Navigator.pop(context);
+                onContinue();
+              },
+              borderRadius: 30,
+              child: Text(
+                'Continue',
+                style: AppTextStyles.semiBold.copyWith(fontSize: 18),
+              ),
             ),
           ),
-        ),
-      ),
-
         ],
       ),
     );
   }
-
 
   Widget _buildSheetHandle() {
     return Container(
@@ -129,25 +116,17 @@ class TrainTicketConfirmationSheet extends StatelessWidget {
     );
   }
 
-
   Widget _buildTrainInformation() {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.symmetric(
-        horizontal: 12,
-        vertical: 10,
-      ),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
       decoration: BoxDecoration(
         color: _lightBackground,
         borderRadius: BorderRadius.circular(_cardRadius),
       ),
       child: Row(
         children: [
-          const Icon(
-            Icons.train,
-            color: _primary,
-            size: 28,
-          ),
+          const Icon(Icons.train, color: _primary, size: 28),
 
           const SizedBox(width: 12),
 
@@ -159,18 +138,13 @@ class TrainTicketConfirmationSheet extends StatelessWidget {
                   trainName,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: AppTextStyles.bold.copyWith(
-                    fontSize: 15,
-                  ),
+                  style: AppTextStyles.bold.copyWith(fontSize: 15),
                 ),
 
                 if (trainNumber != 'Not available')
                   Text(
                     'Train No: $trainNumber',
-                    style: const TextStyle(
-                      color: Colors.black54,
-                      fontSize: 11,
-                    ),
+                    style: const TextStyle(color: Colors.black54, fontSize: 11),
                   ),
               ],
             ),
@@ -194,11 +168,7 @@ class TrainTicketConfirmationSheet extends StatelessWidget {
 
         const Padding(
           padding: EdgeInsets.symmetric(horizontal: 8),
-          child: Icon(
-            Icons.arrow_forward,
-            color: _primary,
-            size: 22,
-          ),
+          child: Icon(Icons.arrow_forward, color: _primary, size: 22),
         ),
 
         Expanded(
@@ -224,10 +194,7 @@ class TrainTicketConfirmationSheet extends StatelessWidget {
       children: [
         Text(
           label,
-          style: const TextStyle(
-            color: Colors.black54,
-            fontSize: 12,
-          ),
+          style: const TextStyle(color: Colors.black54, fontSize: 12),
         ),
 
         const SizedBox(height: 4),
@@ -235,10 +202,7 @@ class TrainTicketConfirmationSheet extends StatelessWidget {
         Text(
           time,
           maxLines: 1,
-          style: const TextStyle(
-            fontWeight: FontWeight.bold,
-            fontSize: 17,
-          ),
+          style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 17),
         ),
 
         const SizedBox(height: 3),
@@ -250,10 +214,7 @@ class TrainTicketConfirmationSheet extends StatelessWidget {
           textAlign: alignment == CrossAxisAlignment.end
               ? TextAlign.end
               : TextAlign.start,
-          style: const TextStyle(
-            color: Colors.black87,
-            fontSize: 12,
-          ),
+          style: const TextStyle(color: Colors.black87, fontSize: 12),
         ),
 
         if (label == 'Arrival' && arrivalNextDay)
@@ -272,26 +233,20 @@ class TrainTicketConfirmationSheet extends StatelessWidget {
     );
   }
 
-
   Widget _buildPriceSection() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
           'Available Ticket Prices',
-          style: AppTextStyles.bold.copyWith(
-            fontSize: 15,
-          ),
+          style: AppTextStyles.bold.copyWith(fontSize: 15),
         ),
 
         const SizedBox(height: 3),
 
         const Text(
           'Choose your preferred travel class.',
-          style: TextStyle(
-            color: Colors.black54,
-            fontSize: 11,
-          ),
+          style: TextStyle(color: Colors.black54, fontSize: 11),
         ),
 
         const SizedBox(height: 10),
@@ -335,10 +290,7 @@ class TrainTicketConfirmationSheet extends StatelessWidget {
     final bool isAvailable = price != null && price > 0;
 
     return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: 4,
-        vertical: 11,
-      ),
+      padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 11),
       decoration: BoxDecoration(
         color: _darkBackground,
         borderRadius: BorderRadius.circular(12),
@@ -347,12 +299,8 @@ class TrainTicketConfirmationSheet extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Icon(
-            isAvailable
-                ? Icons.check_circle_outline
-                : Icons.cancel_outlined,
-            color: isAvailable
-                ? Colors.greenAccent
-                : Colors.redAccent,
+            isAvailable ? Icons.check_circle_outline : Icons.cancel_outlined,
+            color: isAvailable ? Colors.greenAccent : Colors.redAccent,
             size: 19,
           ),
 
@@ -389,9 +337,7 @@ class TrainTicketConfirmationSheet extends StatelessWidget {
             isAvailable ? 'Available' : 'Unavailable',
             maxLines: 1,
             style: TextStyle(
-              color: isAvailable
-                  ? Colors.greenAccent
-                  : Colors.redAccent,
+              color: isAvailable ? Colors.greenAccent : Colors.redAccent,
               fontSize: 9,
             ),
           ),
@@ -400,50 +346,27 @@ class TrainTicketConfirmationSheet extends StatelessWidget {
     );
   }
 
-
-
   Widget _buildJourneyDetails() {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.symmetric(
-        horizontal: 12,
-        vertical: 10,
-      ),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
       decoration: BoxDecoration(
-        border: Border.all(
-          color: Colors.black12,
-        ),
+        border: Border.all(color: Colors.black12),
         borderRadius: BorderRadius.circular(_cardRadius),
       ),
-      child: _detailRow(
-        Icons.calendar_month_outlined,
-        'Travel Date',
-        date,
-      ),
+      child: _detailRow(Icons.calendar_month_outlined, 'Travel Date', date),
     );
   }
 
-
-  Widget _detailRow(
-      IconData icon,
-      String label,
-      String value,
-      ) {
+  Widget _detailRow(IconData icon, String label, String value) {
     return Row(
       children: [
-        Icon(
-          icon,
-          color: _primary,
-          size: 18,
-        ),
+        Icon(icon, color: _primary, size: 18),
         const SizedBox(width: 10),
         Expanded(
           child: Text(
             label,
-            style: const TextStyle(
-              color: Colors.black54,
-              fontSize: 12,
-            ),
+            style: const TextStyle(color: Colors.black54, fontSize: 12),
           ),
         ),
         Flexible(
@@ -452,10 +375,7 @@ class TrainTicketConfirmationSheet extends StatelessWidget {
             textAlign: TextAlign.end,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: const TextStyle(
-              fontWeight: FontWeight.w600,
-              fontSize: 12,
-            ),
+            style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 12),
           ),
         ),
       ],

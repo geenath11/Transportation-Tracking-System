@@ -1,4 +1,3 @@
-
 import 'package:cloud_firestore/cloud_firestore.dart';
 
 import '../model/ticket_model.dart';
@@ -80,9 +79,7 @@ class TicketService {
   ///
   /// Use this in the conductor QR validation flow to identify
   /// whether the scanned reference belongs to a bus or train.
-  Future<Map<String, dynamic>?> getTicketData(
-      String ticketId,
-      ) async {
+  Future<Map<String, dynamic>?> getTicketData(String ticketId) async {
     final document = await _tickets.doc(ticketId).get();
 
     if (!document.exists) {
@@ -115,15 +112,14 @@ class TicketService {
   // =========================================================
 
   Stream<List<TicketModel>> getUserTickets(String userId) {
-    return _tickets
-        .where('userId', isEqualTo: userId)
-        .snapshots()
-        .map((snapshot) {
+    return _tickets.where('userId', isEqualTo: userId).snapshots().map((
+      snapshot,
+    ) {
       return snapshot.docs
           .where((doc) {
-        // Keep old records compatible.
-        return doc.data()['transportType'] != 'train';
-      })
+            // Keep old records compatible.
+            return doc.data()['transportType'] != 'train';
+          })
           .map((doc) => TicketModel.fromMap(doc.data()))
           .toList();
     });
@@ -133,17 +129,14 @@ class TicketService {
   // TRAIN TICKETS BY USER
   // =========================================================
 
-  Stream<List<TrainTicketModel>> getUserTrainTickets(
-      String userId,
-      ) {
-    return _tickets
-        .where('userId', isEqualTo: userId)
-        .snapshots()
-        .map((snapshot) {
+  Stream<List<TrainTicketModel>> getUserTrainTickets(String userId) {
+    return _tickets.where('userId', isEqualTo: userId).snapshots().map((
+      snapshot,
+    ) {
       return snapshot.docs
           .where((doc) {
-        return doc.data()['transportType'] == 'train';
-      })
+            return doc.data()['transportType'] == 'train';
+          })
           .map((doc) => TrainTicketModel.fromMap(doc.data()))
           .toList();
     });
@@ -153,70 +146,57 @@ class TicketService {
   // COMMON QR TICKET VALIDATION
   // =========================================================
 
-  Future<Map<String, dynamic>> validateAndUseTicket(
-      String ticketId,
-      ) async {
+  Future<Map<String, dynamic>> validateAndUseTicket(String ticketId) async {
     final reference = _tickets.doc(ticketId);
 
-    return _firestore.runTransaction<Map<String, dynamic>>(
-          (transaction) async {
-        final document = await transaction.get(reference);
+    return _firestore.runTransaction<Map<String, dynamic>>((transaction) async {
+      final document = await transaction.get(reference);
 
-        if (!document.exists) {
-          return {
-            'success': false,
-            'message': 'Ticket not found.',
-          };
-        }
+      if (!document.exists) {
+        return {'success': false, 'message': 'Ticket not found.'};
+      }
 
-        final data = document.data();
+      final data = document.data();
 
-        if (data == null) {
-          return {
-            'success': false,
-            'message': 'Invalid ticket data.',
-          };
-        }
+      if (data == null) {
+        return {'success': false, 'message': 'Invalid ticket data.'};
+      }
 
-        final paymentStatus =
-        data['paymentStatus']?.toString();
+      final paymentStatus = data['paymentStatus']?.toString();
 
-        final ticketStatus =
-        data['ticketStatus']?.toString();
+      final ticketStatus = data['ticketStatus']?.toString();
 
-        if (paymentStatus != 'paid') {
-          return {
-            'success': false,
-            'message': 'Ticket payment is not confirmed.',
-          };
-        }
-
-        if (ticketStatus != 'valid') {
-          return {
-            'success': false,
-            'message': 'Ticket has already been used or is invalid.',
-          };
-        }
-
-        final transportType =
-            data['transportType']?.toString() ?? 'bus';
-
-        transaction.update(reference, {
-          'ticketStatus': 'used',
-          'usedAt': FieldValue.serverTimestamp(),
-        });
-
+      if (paymentStatus != 'paid') {
         return {
-          'success': true,
-          'message': 'Ticket successfully validated.',
-          'transportType': transportType,
-          'ticket': {
-            ...data,
-            'ticketId': data['ticketId'] ?? document.id,
-            'transportType': transportType,
-          },
+          'success': false,
+          'message': 'Ticket payment is not confirmed.',
         };
-      },
-    );
+      }
+
+      if (ticketStatus != 'valid') {
+        return {
+          'success': false,
+          'message': 'Ticket has already been used or is invalid.',
+        };
+      }
+
+      final transportType = data['transportType']?.toString() ?? 'bus';
+
+      transaction.update(reference, {
+        'ticketStatus': 'used',
+        'usedAt': FieldValue.serverTimestamp(),
+      });
+
+      return {
+        'success': true,
+        'message': 'Ticket successfully validated.',
+        'transportType': transportType,
+        'ticket': {
+          ...data,
+          'ticketId': data['ticketId'] ?? document.id,
+          'transportType': transportType,
+        },
+      };
+    });
   }
 }

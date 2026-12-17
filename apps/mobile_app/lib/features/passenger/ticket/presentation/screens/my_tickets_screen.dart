@@ -1,4 +1,3 @@
-
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
@@ -33,100 +32,90 @@ class MyTicketsScreen extends StatelessWidget {
       body: SafeArea(
         child: user == null
             ? Center(
-          child: Text(
-            'Please sign in to view your tickets.',
-            style: AppTextStyles.regular.copyWith(
-              fontSize: 15,
-              color: Colors.black54,
-            ),
-          ),
-        )
-            : StreamBuilder<List<TicketModel>>(
-          stream: TicketService.instance.getUserTickets(user.uid),
-          builder: (context, busSnapshot) {
-            if (busSnapshot.hasError) {
-              return _errorMessage();
-            }
-
-            if (busSnapshot.connectionState ==
-                ConnectionState.waiting) {
-              return const Center(
-                child: CircularProgressIndicator(),
-              );
-            }
-
-            return StreamBuilder<List<TrainTicketModel>>(
-              stream: TicketService.instance
-                  .getUserTrainTickets(user.uid),
-              builder: (context, trainSnapshot) {
-                if (trainSnapshot.hasError) {
-                  return _errorMessage();
-                }
-
-                if (trainSnapshot.connectionState ==
-                    ConnectionState.waiting) {
-                  return const Center(
-                    child: CircularProgressIndicator(),
-                  );
-                }
-
-                final List<Object> tickets = [
-                  ...busSnapshot.data ?? [],
-                  ...trainSnapshot.data ?? [],
-                ];
-
-                // Show the newest journey dates first.
-                tickets.sort((a, b) {
-                  final dateA = _ticketDate(a);
-                  final dateB = _ticketDate(b);
-                  return dateB.compareTo(dateA);
-                });
-
-                if (tickets.isEmpty) {
-                  return _emptyMessage();
-                }
-
-                return ListView.separated(
-                  padding: const EdgeInsets.fromLTRB(
-                    20,
-                    10,
-                    20,
-                    30,
+                child: Text(
+                  'Please sign in to view your tickets.',
+                  style: AppTextStyles.regular.copyWith(
+                    fontSize: 15,
+                    color: Colors.black54,
                   ),
-                  itemCount: tickets.length,
-                  separatorBuilder: (_, _) =>
-                  const SizedBox(height: 14),
-                  itemBuilder: (context, index) {
-                    final ticket = tickets[index];
+                ),
+              )
+            : StreamBuilder<List<TicketModel>>(
+                stream: TicketService.instance.getUserTickets(user.uid),
+                builder: (context, busSnapshot) {
+                  if (busSnapshot.hasError) {
+                    return _errorMessage();
+                  }
 
-                    return _TicketCard(
-                      ticket: ticket,
-                      onTap: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) {
-                              if (ticket is TrainTicketModel) {
-                                return TrainTicketScreen(
-                                  ticketId: ticket.ticketId,
-                                );
-                              }
+                  if (busSnapshot.connectionState == ConnectionState.waiting) {
+                    return const Center(child: CircularProgressIndicator());
+                  }
 
-                              return TicketScreen(
-                                ticketId:
-                                (ticket as TicketModel).ticketId,
+                  return StreamBuilder<List<TrainTicketModel>>(
+                    stream: TicketService.instance.getUserTrainTickets(
+                      user.uid,
+                    ),
+                    builder: (context, trainSnapshot) {
+                      if (trainSnapshot.hasError) {
+                        return _errorMessage();
+                      }
+
+                      if (trainSnapshot.connectionState ==
+                          ConnectionState.waiting) {
+                        return const Center(child: CircularProgressIndicator());
+                      }
+
+                      final List<Object> tickets = [
+                        ...busSnapshot.data ?? [],
+                        ...trainSnapshot.data ?? [],
+                      ];
+
+                      // Show the newest journey dates first.
+                      tickets.sort((a, b) {
+                        final dateA = _ticketDate(a);
+                        final dateB = _ticketDate(b);
+                        return dateB.compareTo(dateA);
+                      });
+
+                      if (tickets.isEmpty) {
+                        return _emptyMessage();
+                      }
+
+                      return ListView.separated(
+                        padding: const EdgeInsets.fromLTRB(20, 10, 20, 30),
+                        itemCount: tickets.length,
+                        separatorBuilder: (_, _) => const SizedBox(height: 14),
+                        itemBuilder: (context, index) {
+                          final ticket = tickets[index];
+
+                          return _TicketCard(
+                            ticket: ticket,
+                            onTap: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) {
+                                    if (ticket is TrainTicketModel) {
+                                      return TrainTicketScreen(
+                                        ticketId: ticket.ticketId,
+                                      );
+                                    }
+
+                                    return TicketScreen(
+                                      ticketId:
+                                          (ticket as TicketModel).ticketId,
+                                    );
+                                  },
+                                ),
                               );
                             },
-                          ),
-                        );
-                      },
-                    );
-                  },
-                );
-              },
-            );
-          },
-        ),
+                          );
+                        },
+                      );
+                    },
+                  );
+                },
+              ),
       ),
     );
   }
@@ -189,10 +178,7 @@ class MyTicketsScreen extends StatelessWidget {
 }
 
 class _TicketCard extends StatelessWidget {
-  const _TicketCard({
-    required this.ticket,
-    required this.onTap,
-  });
+  const _TicketCard({required this.ticket, required this.onTap});
 
   final Object ticket;
   final VoidCallback onTap;
