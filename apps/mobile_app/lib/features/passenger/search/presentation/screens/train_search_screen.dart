@@ -57,7 +57,6 @@ class _TrainSearchScreenState extends State<TrainSearchScreen> {
     });
   }
 
-
   // Read Firestore prices safely
   int? _readPrice(dynamic value) {
     if (value is num) {
