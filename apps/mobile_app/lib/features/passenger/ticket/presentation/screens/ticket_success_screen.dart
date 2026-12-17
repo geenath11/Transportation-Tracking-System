@@ -2,11 +2,17 @@ import 'package:flutter/material.dart';
 
 import '../../../../../core/theme/app_text_styles.dart';
 import 'ticket_screen.dart';
+import 'train_ticket_screen.dart';
 
 class TicketSuccessScreen extends StatelessWidget {
-  const TicketSuccessScreen({super.key, required this.ticketId});
+  const TicketSuccessScreen({
+    super.key,
+    required this.ticketId,
+    this.transportType = 'bus',
+  });
 
   final String ticketId;
+  final String transportType;
 
   @override
   Widget build(BuildContext context) {
@@ -112,11 +118,13 @@ class TicketSuccessScreen extends StatelessWidget {
                 height: 52,
                 child: ElevatedButton(
                   onPressed: () {
+                    final ticketScreen = transportType.toLowerCase() == 'train'
+                        ? TrainTicketScreen(ticketId: ticketId)
+                        : TicketScreen(ticketId: ticketId);
+
                     Navigator.pushReplacement(
                       context,
-                      MaterialPageRoute(
-                        builder: (context) => TicketScreen(ticketId: ticketId),
-                      ),
+                      MaterialPageRoute(builder: (context) => ticketScreen),
                     );
                   },
                   style: ElevatedButton.styleFrom(

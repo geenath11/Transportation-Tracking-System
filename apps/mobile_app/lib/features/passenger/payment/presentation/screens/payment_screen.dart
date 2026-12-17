@@ -7,6 +7,7 @@ import '../../../../../core/theme/app_text_styles.dart';
 import 'package:transportation_tracking_system/features/passenger/payment/presentation/widgets/payment_method_card.dart';
 
 import 'package:transportation_tracking_system/features/passenger/ticket/data/model/ticket_model.dart';
+import 'package:transportation_tracking_system/features/passenger/ticket/data/model/train_ticket_model.dart';
 import 'package:transportation_tracking_system/features/passenger/ticket/data/services/ticket_service.dart';
 import 'package:transportation_tracking_system/features/passenger/ticket/presentation/screens/ticket_success_screen.dart';
 
@@ -17,22 +18,55 @@ class PaymentScreen extends StatefulWidget {
     required this.from,
     required this.to,
     required this.ticketPrice,
-    required this.selectedSeats,
+    this.selectedSeats = const {},
     required this.totalPrice,
     required this.arrivalTime,
     required this.departureTime,
-    required this.bus,
+
+    // Bus information
+    this.bus = '',
+
+    // Transport identification
+    this.transportType = 'bus',
+
+    // Train information
+    this.routeId,
+    this.trainName,
+    this.trainNumber,
+    this.trainClass,
+    this.passengerCount = 1,
+
+    // Fare information
+    this.fareVerificationStatus = 'provisional',
+    this.fareSourceNote = '',
   });
 
+  // Common journey information
   final String from;
   final String to;
   final int ticketPrice;
-  final Set<int> selectedSeats;
   final int totalPrice;
   final String arrivalTime;
   final String departureTime;
   final String date;
+
+  // Bus-specific information
   final String bus;
+  final Set<int> selectedSeats;
+
+  // Transport identification
+  final String transportType;
+
+  // Train-specific information
+  final String? routeId;
+  final String? trainName;
+  final String? trainNumber;
+  final String? trainClass;
+  final int passengerCount;
+
+  // Fare information
+  final String fareVerificationStatus;
+  final String fareSourceNote;
 
   @override
   State<PaymentScreen> createState() => _PaymentScreenState();
@@ -42,6 +76,13 @@ class _PaymentScreenState extends State<PaymentScreen> {
   static const int bookingFee = 20;
 
   bool _isProcessing = false;
+
+  bool get _isTrain => widget.transportType == 'train';
+
+  int get _itemCount =>
+      _isTrain ? widget.passengerCount : widget.selectedSeats.length;
+
+  int get _grandTotal => widget.totalPrice + bookingFee;
 
   Future<void> _completePayment() async {
     if (_isProcessing) return;
@@ -57,49 +98,114 @@ class _PaymentScreenState extends State<PaymentScreen> {
       return;
     }
 
+    // Validate train-specific information before saving.
+    if (_isTrain &&
+        ((widget.routeId?.isEmpty ?? true) ||
+            (widget.trainName?.isEmpty ?? true) ||
+            (widget.trainClass?.isEmpty ?? true) ||
+            widget.passengerCount < 1 ||
+            widget.ticketPrice <= 0)) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Invalid train booking information.')),
+      );
+      return;
+    }
+
+    // A bus booking must contain at least one selected seat.
+    if (!_isTrain && widget.selectedSeats.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Please select at least one seat.')),
+      );
+      return;
+    }
+
     setState(() {
       _isProcessing = true;
     });
 
     try {
-      final ticketId = 'CEYGO-${DateTime.now().millisecondsSinceEpoch}';
+      final ticketId = 'CEYGO-${DateTime.now().microsecondsSinceEpoch}';
 
-      final seats = widget.selectedSeats
-          .map((seat) => seat.toString())
-          .toList();
+      final passengerName = UserProfileService.instance.name;
+      final passengerPhone = UserProfileService.instance.phone;
 
-      final ticket = TicketModel(
-        ticketId: ticketId,
-        userId: user.uid,
+      if (_isTrain) {
+        // -----------------------------------------
+        // TRAIN TICKET
+        // -----------------------------------------
 
-        passengerName: UserProfileService.instance.name,
-        passengerPhone: UserProfileService.instance.phone,
+        final trainTicket = TrainTicketModel(
+          ticketId: ticketId,
+          userId: user.uid,
 
-        from: widget.from,
-        to: widget.to,
+          passengerName: passengerName,
+          passengerPhone: passengerPhone,
 
-        date: widget.date,
-        departureTime: widget.departureTime,
-        arrivalTime: widget.arrivalTime,
+          routeId: widget.routeId!,
+          trainName: widget.trainName!,
+          trainNumber: widget.trainNumber ?? '',
+          trainClass: widget.trainClass!,
 
-        bus: widget.bus,
-        selectedSeats: seats,
+          from: widget.from,
+          to: widget.to,
 
-        totalPrice: widget.totalPrice + 20,
+          date: widget.date,
+          departureTime: widget.departureTime,
+          arrivalTime: widget.arrivalTime,
 
-        paymentStatus: 'paid',
+          passengerCount: widget.passengerCount,
+          farePerPassenger: widget.ticketPrice.toDouble(),
+          totalPrice: _grandTotal.toDouble(),
+          fareVerificationStatus: widget.fareVerificationStatus,
+          fareSourceNote: widget.fareSourceNote,
 
-        ticketStatus: 'valid',
-      );
+          paymentStatus: 'paid',
+          ticketStatus: 'valid',
+        );
 
-      await TicketService.instance.createTicket(ticket);
+        await TicketService.instance.createTrainTicket(trainTicket);
+      } else {
+        // -----------------------------------------
+        // EXISTING BUS TICKET
+        // -----------------------------------------
+
+        final seats = widget.selectedSeats.toList()..sort();
+
+        final ticket = TicketModel(
+          ticketId: ticketId,
+          userId: user.uid,
+
+          passengerName: passengerName,
+          passengerPhone: passengerPhone,
+
+          from: widget.from,
+          to: widget.to,
+
+          date: widget.date,
+          departureTime: widget.departureTime,
+          arrivalTime: widget.arrivalTime,
+
+          bus: widget.bus,
+          selectedSeats: seats.map((seat) => seat.toString()).toList(),
+
+          totalPrice: _grandTotal.toDouble(),
+
+          paymentStatus: 'paid',
+          ticketStatus: 'valid',
+        );
+
+        await TicketService.instance.createTicket(ticket);
+      }
 
       if (!mounted) return;
 
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(
-          builder: (context) => TicketSuccessScreen(ticketId: ticketId),
+          builder: (context) => TicketSuccessScreen(
+            ticketId: ticketId,
+            transportType: widget.transportType,
+          ),
         ),
       );
     } catch (e) {
@@ -121,8 +227,6 @@ class _PaymentScreenState extends State<PaymentScreen> {
   Widget build(BuildContext context) {
     final passengerName = UserProfileService.instance.name;
     final passengerPhone = UserProfileService.instance.phone;
-
-    final grandTotal = widget.totalPrice + bookingFee;
 
     return Scaffold(
       backgroundColor: Colors.white,
@@ -235,7 +339,42 @@ class _PaymentScreenState extends State<PaymentScreen> {
 
                     const SizedBox(height: 16),
 
-                    _infoRow(label: 'Bus', value: widget.bus),
+                    // Transport-specific details
+                    if (_isTrain) ...[
+                      _infoRow(label: 'Transport', value: 'Train'),
+                      const SizedBox(height: 12),
+
+                      _infoRow(label: 'Train', value: widget.trainName ?? ''),
+                      const SizedBox(height: 12),
+
+                      _infoRow(
+                        label: 'Train Number',
+                        value: widget.trainNumber ?? 'N/A',
+                      ),
+                      const SizedBox(height: 12),
+
+                      _infoRow(
+                        label: 'Travel Class',
+                        value: widget.trainClass ?? '',
+                      ),
+                      const SizedBox(height: 12),
+
+                      _infoRow(
+                        label: 'Passengers',
+                        value: widget.passengerCount.toString(),
+                      ),
+                    ] else ...[
+                      _infoRow(label: 'Transport', value: 'Bus'),
+                      const SizedBox(height: 12),
+
+                      _infoRow(label: 'Bus', value: widget.bus),
+                      const SizedBox(height: 12),
+
+                      _infoRow(
+                        label: 'Seats',
+                        value: widget.selectedSeats.length.toString(),
+                      ),
+                    ],
 
                     const SizedBox(height: 12),
 
@@ -244,13 +383,6 @@ class _PaymentScreenState extends State<PaymentScreen> {
                     const SizedBox(height: 12),
 
                     _infoRow(label: 'Phone', value: passengerPhone),
-
-                    const SizedBox(height: 12),
-
-                    _infoRow(
-                      label: 'Seats',
-                      value: widget.selectedSeats.length.toString(),
-                    ),
                   ],
                 ),
               ),
@@ -275,7 +407,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
                 child: Column(
                   children: [
                     _priceRow(
-                      'Tickets x ${widget.selectedSeats.length}',
+                      'Tickets × $_itemCount',
                       'Rs. ${widget.totalPrice}',
                     ),
 
@@ -288,7 +420,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
                       child: Divider(height: 1, color: Colors.black12),
                     ),
 
-                    _priceRow('Total', 'Rs. $grandTotal', isTotal: true),
+                    _priceRow('Total', 'Rs. $_grandTotal', isTotal: true),
                   ],
                 ),
               ),
@@ -322,7 +454,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
                           ),
                         )
                       : Text(
-                          'Pay Rs. $grandTotal',
+                          'Pay Rs. $_grandTotal',
                           style: AppTextStyles.semiBold.copyWith(
                             fontSize: 17,
                             color: Colors.white,

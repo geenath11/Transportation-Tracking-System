@@ -37,19 +37,20 @@ class ProfileScreen extends StatelessWidget {
         final screenWidth = MediaQuery.sizeOf(context).width;
 
         const referenceWidth = 360.0;
-
         final scale = screenWidth / referenceWidth;
-
         final spacingScale = scale.clamp(0.90, 1.10);
 
         return Scaffold(
           backgroundColor: Colors.white.withValues(alpha: 0.96),
-          body: SafeArea(
-            child: Column(
-              children: [
-                const ProfileHeader(),
+          body: Column(
+            children: [
+              // Full-width profile header
+              const ProfileHeader(),
 
-                Expanded(
+              // Scrollable profile options
+              Expanded(
+                child: SafeArea(
+                  top: false,
                   child: SingleChildScrollView(
                     physics: const BouncingScrollPhysics(),
                     padding: EdgeInsets.only(
@@ -138,8 +139,8 @@ class ProfileScreen extends StatelessWidget {
                     ),
                   ),
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         );
       },
